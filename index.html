@@ -966,7 +966,7 @@ async function buildPdf(){
     doc.text('AGENT:',M,y);doc.text('UNITÉ:',M,y+3.6);
     doc.setFont('helvetica','normal');doc.text(P.agent||'',M+10,y);doc.text(P.unite||'',M+10,y+3.6);
     doc.setTextColor(...grey);doc.setCharSpace(.3);doc.text(o.tot?`PAGE ${n} / ${total}`:`PAGE ${n}`,W/2,y+1.8,{align:'center'});doc.setCharSpace(0);
-    if(logo){const lh=9,lw=Math.min(40,lh*logo.naturalWidth/logo.naturalHeight);doc.addImage(P.logo,P.logo.startsWith('data:image/png')?'PNG':'JPEG',W-M-lw,y-3.2,lw,lw*logo.naturalHeight/logo.naturalWidth,'logo','FAST')}
+    if(logo){const ar=logo.naturalWidth/logo.naturalHeight,lh=ar<1.6?11.5:9,lw=Math.min(40,lh*ar),hh=lw/ar;doc.addImage(P.logo,P.logo.startsWith('data:image/png')?'PNG':'JPEG',W-M-lw,(ar<1.6?y+2.6:y+1.3)-hh/2,lw,hh,'logo','FAST')}
     else{doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...dark);doc.text((P.l2||'').slice(0,34),W-M,y+2,{align:'right'})}
   }
   function cells(top,bot){
